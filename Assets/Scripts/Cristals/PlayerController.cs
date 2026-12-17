@@ -45,7 +45,7 @@ public class PlayerController : MonoBehaviour
     public void OnMove(InputAction.CallbackContext ctx) => moveInput = ctx.ReadValue<Vector2>();
     public void OnDash(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed) dashRequested = true;   // в кулдауне TryDash() вернёт false — нажатие уйдёт в никуда
+        if (ctx.performed) dashRequested = true;
     }
 
     // Реакция на конец раунда — сам решает, как отреагировать. Вызывается событием.

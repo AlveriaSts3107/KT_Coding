@@ -3,8 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\user\\KT_Coding\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\user\\kt_coding\\assets\\scripts\\cristals\\crystalspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cristals\\crystalspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\user\\kt_coding\\assets\\scripts\\cristals\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cristals\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\CrystalSpawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\Cristals\\CrystalSpawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\user\\kt_coding\\assets\\scripts\\cristals\\crystal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cristals\\crystal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\user\\kt_coding\\assets\\scripts\\cristals\\speedboost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,19 +31,32 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "CrystalSpawner.cs",
-              "DocumentMoniker": "C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\CrystalSpawner.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\Cristals\\CrystalSpawner.cs",
-              "ToolTip": "C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\CrystalSpawner.cs",
-              "RelativeToolTip": "Assets\\Scripts\\Cristals\\CrystalSpawner.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "PlayerController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\PlayerController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Cristals\\PlayerController.cs",
+              "ToolTip": "C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\PlayerController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Cristals\\PlayerController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T12:49:54.323Z",
+              "WhenOpened": "2026-12-17T13:54:24.387Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
+              "Title": "Crystal.cs",
+              "DocumentMoniker": "C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\Crystal.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Cristals\\Crystal.cs",
+              "ToolTip": "C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\Crystal.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Cristals\\Crystal.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T13:09:35.171Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "SpeedBoost.cs",
               "DocumentMoniker": "C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\SpeedBoost.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Cristals\\SpeedBoost.cs",
@@ -44,6 +65,19 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-17T12:49:26.543Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CrystalSpawner.cs",
+              "DocumentMoniker": "C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\CrystalSpawner.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Cristals\\CrystalSpawner.cs",
+              "ToolTip": "C:\\Users\\user\\KT_Coding\\Assets\\Scripts\\Cristals\\CrystalSpawner.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Cristals\\CrystalSpawner.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAYwC4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T13:02:04.521Z",
               "EditorCaption": ""
             }
           ]

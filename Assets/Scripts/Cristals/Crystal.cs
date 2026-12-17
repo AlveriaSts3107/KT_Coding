@@ -16,7 +16,7 @@ public class Crystal : MonoBehaviour
     [SerializeField] float boostDuration = 5f;
 
     [Header("Кому сообщить о сборе — сюда в инспекторе вешается RoundManager.ReportCollection")]
-    [SerializeField] UnityEvent<int> onCollected;
+    public UnityEvent<int> onCollected;
 
     float age;
     bool collected;

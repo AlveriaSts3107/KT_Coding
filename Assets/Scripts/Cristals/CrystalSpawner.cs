@@ -43,9 +43,8 @@ public class CrystalSpawner : MonoBehaviour
         bool golden = Random.value < 0.15f;
         var prefab = golden ? goldenPrefab : crystalPrefab;
         var go = Instantiate(prefab, worldPos, Quaternion.identity, transform);
+        var c = go.GetComponent<Crystal>(); if (c != null && onCrystalGone != null) c.onCollected.AddListener(onCrystalGone.Invoke);
 
-        // Подписка исчезновения кристалла на событие площадки — один раз, при создании
-        var c = go.GetComponent<Crystal>();
         if (c != null && onCrystalGone != null)
             c.onCollected.AddListener(onCrystalGone.Invoke);
 
