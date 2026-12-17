@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 38079487}
   - component: {fileID: 38079486}
   - component: {fileID: 38079489}
+  - component: {fileID: 38079490}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -256,6 +257,22 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &38079490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38079485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eaed6818cd8756419ff2040f4660538, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
+  target: {fileID: 54808702}
+  offset: {x: 0, y: 12, z: -8}
+  lookAtHeight: 0
+  followRotation: 0
 --- !u!1 &54808701
 GameObject:
   m_ObjectHideFlags: 0
@@ -320,7 +337,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!136 &54808705
 CapsuleCollider:
@@ -409,7 +426,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 54808701}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
@@ -447,7 +464,7 @@ MonoBehaviour:
   moveSpeed: 6
   dashSpeed: 18
   dashDuration: 0.15
-  cooldown: {fileID: 54808711}
+  dashCooldown: 2
 --- !u!114 &54808711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -470,7 +487,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 101454337}
-  - component: {fileID: 101454338}
   m_Layer: 0
   m_Name: Arena
   m_TagString: Untagged
@@ -502,38 +518,6 @@ Transform:
   - {fileID: 1501911065}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &101454338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 101454336}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8d8bd89e28bf9b4184f03b3f0149b7f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CrystalSpawner
-  spawnInterval: 2
-  maxCrystals: 6
-  spawnExtents: {x: 4, y: 0.5, z: 4}
-  crystalPrefab: {fileID: 4446881214756526365, guid: b8537a7b9cd6a8c49b58b18046c8ba43, type: 3}
-  goldenPrefab: {fileID: 6867274901277246079, guid: 32c5ee9eacd189341b6b3511a1c24da4, type: 3}
-  onCrystalGone:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 101454338}
-        m_TargetAssemblyTypeName: CrystalSpawner, Assembly-CSharp
-        m_MethodName: OnCrystalGone
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &289983276
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,7 +563,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 101454338}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: CrystalSpawner, Assembly-CSharp
         m_MethodName: StopSpawning
         m_Mode: 1
@@ -886,8 +870,9 @@ GameObject:
   - component: {fileID: 632796830}
   - component: {fileID: 632796829}
   - component: {fileID: 632796828}
+  - component: {fileID: 632796832}
   m_Layer: 0
-  m_Name: Plane
+  m_Name: Arena
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1008,6 +993,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 632796826}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &632796832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632796826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8d8bd89e28bf9b4184f03b3f0149b7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrystalSpawner
+  spawnInterval: 1
+  maxCrystals: 6
+  spawnExtents: {x: 4, y: 0.5, z: 4}
+  crystalPrefab: {fileID: 4446881214756526365, guid: b8537a7b9cd6a8c49b58b18046c8ba43, type: 3}
+  goldenPrefab: {fileID: 6867274901277246079, guid: 32c5ee9eacd189341b6b3511a1c24da4, type: 3}
+  onCrystalGone:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 289983277}
+        m_TargetAssemblyTypeName: RoundManager, Assembly-CSharp
+        m_MethodName: ReportCollection
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 6
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1096125211
 GameObject:
   m_ObjectHideFlags: 0

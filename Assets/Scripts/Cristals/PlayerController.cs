@@ -1,5 +1,5 @@
+// Assets/_Project/Scripts/PlayerController.cs
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
@@ -8,46 +8,65 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float moveSpeed = 6f;
     [SerializeField] float dashSpeed = 18f;
     [SerializeField] float dashDuration = 0.15f;
-
-    [Header("Связи")]
-    [SerializeField] DashCooldown cooldown;
+    [SerializeField] float dashCooldown = 2f;
 
     public float MoveSpeed { get => moveSpeed; set => moveSpeed = value; }
 
     Rigidbody rb;
     Vector2 moveInput;
-    bool dashRequested;
+    float dashCooldownRemaining;
+    bool dashing;
+    float dashTimer;
 
     void Awake() => rb = GetComponent<Rigidbody>();
+
+    void Update()
+    {
+        // Старый Input Manager — работает в любом проекте, без пакетов и PlayerInput.
+        // WASD + стрелки: Input.GetAxis даёт значения -1..1 по обеим осям.
+        moveInput.x = Input.GetAxisRaw("Horizontal");
+        moveInput.y = Input.GetAxisRaw("Vertical");
+
+        // Кулдаун рывка — убывает в Update, не зависит от FixedUpdate.
+        if (dashCooldownRemaining > 0f) dashCooldownRemaining -= Time.deltaTime;
+
+        // Рывок: только по нажатию (не по удержанию), в кулдауне нажатие просто игнорируется.
+        if (Input.GetButtonDown("Dash") && dashCooldownRemaining <= 0f && !dashing)
+            BeginDash();
+
+        if (dashing)
+        {
+            dashTimer -= Time.deltaTime;
+            if (dashTimer <= 0f) dashing = false;
+        }
+    }
 
     void FixedUpdate()
     {
         if (rb is null) return;
 
-        if (!cooldown.IsDashing)
+        // Обычное движение — физика, упирается в стены и толкает предметы (Rigidbody).
+        if (!dashing)
         {
             Vector3 v = new Vector3(moveInput.x, 0, moveInput.y) * moveSpeed;
             rb.linearVelocity = new Vector3(v.x, rb.linearVelocity.y, v.z);
         }
-
-        if (dashRequested && cooldown.TryDash())
-        {
-            dashRequested = false;
-            Vector3 dir = new Vector3(moveInput.x, 0, moveInput.y);
-            if (dir.sqrMagnitude < 0.01f) dir = transform.forward;
-            dir.Normalize();
-            rb.linearVelocity = new Vector3(dir.x * dashSpeed, rb.linearVelocity.y, dir.z * dashSpeed);
-            cooldown.BeginDash(dashDuration);
-        }
+        // Во время рывка скорость уже задана в BeginDash(), здесь ничего не трогаем.
     }
 
-    // Имена совпадают с именами действий Input System — вызовы приходят оттуда
-    public void OnMove(InputAction.CallbackContext ctx) => moveInput = ctx.ReadValue<Vector2>();
-    public void OnDash(InputAction.CallbackContext ctx)
+    void BeginDash()
     {
-        if (ctx.performed) dashRequested = true;
+        dashing = true;
+        dashTimer = dashDuration;
+        dashCooldownRemaining = dashCooldown;          // 2 с — и рывок, и кулдаун
+
+        Vector3 dir = new Vector3(moveInput.x, 0, moveInput.y);
+        if (dir.sqrMagnitude < 0.01f) dir = transform.forward;
+        dir.Normalize();
+
+        rb.linearVelocity = new Vector3(dir.x * dashSpeed, rb.linearVelocity.y, dir.z * dashSpeed);
     }
 
-    // Реакция на конец раунда — сам решает, как отреагировать. Вызывается событием.
+    // Реакция на конец раунда — сам решает, как отреагировать.
     public void DisableControl() => enabled = false;
 }
